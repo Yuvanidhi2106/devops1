@@ -1,0 +1,16 @@
+# azure-pipelines.yml
+trigger:
+- main   # Runs pipeline on push to 'main' branch
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.x'  # Use latest Python 3
+    addToPath: true
+
+- script: |
+    python hello.py
+  displayName: "Run hello.py"
